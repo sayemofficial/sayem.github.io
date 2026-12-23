@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sayem Haque | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2a43; --sky:#e4f4fd; --white:#ffffff; --text:#2b3f52;
+  --orange:#ffa600; --deep:#a34d00;
+
+  /* ছবি ঠিক করার সেটিং */
+  --zoom:1.2;       /* বাড়ালে মুখ বড় হবে */
+  --move-up:8%;     /* বাড়ালে ছবি উপরে উঠবে */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:Poppins,Arial,sans-serif;background:var(--sky);color:var(--text);line-height:1.7;text-align:center}
+h1,h2,h3,.logo{font-family:Sora,Arial,sans-serif;line-height:1.25}
+a{text-decoration:none;color:inherit}
+a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 24px;padding:14px}
+.logo{color:var(--orange);font-weight:800}
+nav a:hover{color:var(--orange)}
+
+header{background:var(--navy);color:#fff;padding:48px 20px 64px}
+.photo{display:block;width:210px;height:210px;margin:0 auto 24px;border-radius:50%;overflow:hidden;border:5px solid var(--orange)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform:translateY(calc(-1 * var(--move-up))) scale(var(--zoom))}
+h1{font-size:clamp(2.1rem,9vw,3.8rem);font-weight:800}
+.role{color:var(--orange);font-size:1.1rem;margin:8px 0}
+.intro{max-width:520px;margin:0 auto 28px}
+.btn{display:inline-block;padding:12px 26px;margin:6px;border-radius:50px;border:2px solid var(--orange);font-weight:500}
+.btn.fill{background:var(--orange);color:var(--navy)}
+
+section{max-width:940px;margin:0 auto;padding:56px 20px}
+h2{color:var(--navy);font-size:1.8rem;margin-bottom:8px}
+h2::after{content:"";display:block;width:56px;height:4px;background:var(--orange);margin:12px auto 28px;border-radius:4px}
+.lead{max-width:620px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--white);border-radius:18px;padding:28px 22px;box-shadow:0 8px 24px rgba(15,42,67,.1)}
+.card h3{color:var(--deep);font-size:1.1rem;margin-bottom:8px}
+.card .link{display:inline-block;margin-top:14px;font-weight:500;color:var(--navy);border-bottom:2px solid var(--orange)}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.tags span{background:var(--white);border:2px solid var(--orange);border-radius:50px;padding:10px 20px;font-weight:500}
+footer{background:var(--navy);color:#fff;padding:48px 20px}
+footer h2{color:#fff}
+footer p{margin-bottom:16px}
+footer small{display:block;margin-top:28px;opacity:.75}
+nav{justify-content:space-between;padding:14px 5%}
+.logo{font-size:1.15rem;letter-spacing:1px}
+.menu{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.92rem}
+header{background:linear-gradient(160deg,#0f2a43,#1b4a70)}
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.social a{color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:50px;padding:7px 18px;font-size:.9rem}
+.social a:hover{background:var(--orange);border-color:var(--orange);color:var(--navy)}
+.card{transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.cta{background:var(--white);border:2px solid var(--orange);border-radius:22px;padding:32px 22px;margin-top:36px}
+.cta h3{color:var(--navy);font-size:1.4rem;margin-bottom:8px}
+.btn.wa,.float{background:#0b7a43;border-color:#0b7a43;color:#fff}
+.float{position:fixed;right:16px;bottom:16px;z-index:6;padding:12px 20px;border-radius:50px;font-weight:500;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+footer{padding-bottom:100px}
+@media(max-width:600px){nav{justify-content:center}}
+
+/* অনলাইন বার */
+.status{background:#08331f;color:#fff;font-size:.85rem;padding:7px 12px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3ddc84;margin-right:6px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.theme{background:none;border:1px solid var(--orange);color:var(--orange);border-radius:50px;padding:3px 14px;cursor:pointer;font:inherit}
+
+/* লাইক ও কমেন্ট */
+.like{font:inherit;font-weight:500;font-size:1.1rem;padding:14px 34px;border-radius:50px;border:2px solid #e0245e;background:var(--white);color:#e0245e;cursor:pointer}
+.like.done{background:#e0245e;color:#fff}
+.count{font-family:Sora,Arial,sans-serif;font-size:3.5rem;font-weight:800;color:var(--deep);font-variant-numeric:tabular-nums}
+.box{max-width:560px;margin:28px auto 0}
+.box input,.box textarea{width:100%;font:inherit;padding:12px 16px;margin-bottom:10px;border-radius:12px;border:1px solid #9bbbd0;background:var(--white);color:var(--text)}
+.post{font:inherit;cursor:pointer;background:var(--orange);color:#0f2a43}
+.comment{background:var(--white);border-radius:14px;padding:14px 18px;margin-top:12px;text-align:left;overflow-wrap:anywhere}
+.comment b{color:var(--deep)}
+.comment button,.admin{font:inherit;font-size:.8rem;background:none;border:0;cursor:pointer;text-decoration:underline}
+.comment button{color:#d60000;display:block}
+.admin{color:#fff;opacity:.7;margin-top:14px}
+
+/* ডার্ক থিম */
+body.dark{--sky:#0b1622;--white:#16283a;--text:#dbe7f0;--deep:#ffb938}
+body.dark h2,body.dark .cta h3,body.dark .card .link{color:#fff}
+body,.card,.comment{transition:background-color .4s,color .4s}
+
+code{display:block;margin-top:10px;padding:10px;background:#0f2a43;color:#fff;border-radius:10px;font-size:.8rem;text-align:left;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<div class="status">
+  <span><i class="dot"></i>Website online 24/7. Send a message anytime.</span>
+  <span id="clock"></span>
+  <button class="theme" id="theme" type="button">Dark mode</button>
+</div>
+
+<nav>
+  <a class="logo" href="#top">SAYEM HAQUE</a>
+  <div class="menu">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#future">Future</a>
+    <a href="#learn">Learn</a>
+    <a href="#js">JavaScript</a>
+    <a href="#website">Get a Website</a>
+    <a href="#feedback">Like &amp; Comment</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header id="top">
+  <a class="photo" href="https://www.facebook.com/Sayem.th" target="_blank" rel="noopener">
+    <img src="me.jpg.jpg" alt="Sayem Haque">
+  </a>
+  <h1>SAYEM HAQUE</h1>
+  <p class="role">Content Creator &amp; Founder of SENZAC</p>
+  <p class="intro">I create videos, design ideas for the web and I am building SENZAC, my own clothing brand.</p>
+  <a class="btn fill" href="https://wa.me/8801410499543?text=Hello%20Sayem%2C%20I%20need%20a%20website." target="_blank" rel="noopener">Message me on WhatsApp</a>
+  <a class="btn" href="#work">See my work</a>
+  <div class="social">
+    <a href="https://www.facebook.com/Sayem.th" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.instagram.com/sayem_th/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.youtube.com/@sayem_the" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.tiktok.com/@sayem.th" target="_blank" rel="noopener">TikTok</a>
+  </div>
+</header>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p class="lead">Hi, I’m Sayem Haque, a content creator from Bangladesh. I like turning ideas into things people can see and use, from videos to websites. My goal is to launch SENZAC at senzacbd.com and independently manage the entire clothing business. I am learning, building and sharing the journey step by step.</p>
+</section>
+
+<section id="work">
+  <h2>Videos &amp; Websites</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>YouTube Channel</h3>
+      <p>Videos where I share my creativity and storytelling.</p>
+      <a class="link" href="https://www.youtube.com/@sayem_the" target="_blank" rel="noopener">Watch on YouTube</a>
+    </div>
+    <div class="card">
+      <h3>Content Creation Journey</h3>
+      <p>Follow how I learn, create and grow, one video at a time.</p>
+      <a class="link" href="https://www.youtube.com/@sayem.90days" target="_blank" rel="noopener">Join the journey</a>
+    </div>
+    <div class="card">
+      <h3>My Portfolio Website</h3>
+      <p>This website: my story, work and future plans in one place.</p>
+      <span class="link">You are here</span>
+    </div>
+  </div>
+</section>
+
+<section id="future">
+  <h2>What’s Next</h2>
+  <p class="lead">Projects I want to build in the future.</p><br>
+  <div class="grid">
+    <div class="card">
+      <h3>SENZAC Branding</h3>
+      <p>My premium, minimalist clothing brand: logo, identity and products.</p>
+      <span class="link">Coming soon at senzacbd.com</span>
+    </div>
+    <div class="card">
+      <h3>E-commerce</h3>
+      <p>An online store where people can order SENZAC products easily.</p>
+      <span class="link">Planned</span>
+    </div>
+    <div class="card">
+      <h3>Gaming</h3>
+      <p>Gaming videos and fun moments for players.</p>
+      <span class="link">Planned</span>
+    </div>
+    <div class="card">
+      <h3>E-Book</h3>
+      <p>Sharing what I learn in a simple, readable book.</p>
+      <span class="link">Planned</span>
+    </div>
+    <div class="card">
+      <h3>My Portfolio</h3>
+      <p>Adding every new video and website I make.</p>
+      <span class="link">Always updating</span>
+    </div>
+  </div>
+</section>
+
+<section id="learn">
+  <h2>Learn to Create Websites</h2>
+  <p class="lead">Want to build your own website? Start with these four steps.</p><br>
+  <div class="grid">
+    <div class="card">
+      <h3>1. HTML</h3>
+      <p>Build the structure: headings, text, images and links.</p>
+      <a class="link" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content" target="_blank" rel="noopener">Free HTML lessons</a>
+    </div>
+    <div class="card">
+      <h3>2. CSS</h3>
+      <p>Add colors, fonts and layout.</p>
+      <a class="link" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics" target="_blank" rel="noopener">Free CSS lessons</a>
+    </div>
+    <div class="card">
+      <h3>3. JavaScript</h3>
+      <p>Make the page respond to clicks and typing.</p>
+      <a class="link" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting" target="_blank" rel="noopener">Free JavaScript lessons</a>
+    </div>
+    <div class="card">
+      <h3>4. Publish</h3>
+      <p>Put your website online so anyone can visit it.</p>
+      <a class="link" href="https://pages.github.com" target="_blank" rel="noopener">Try GitHub Pages</a>
+    </div>
+  </div>
+  <div class="cta" id="website">
+    <h3>Need a website?</h3>
+    <p>Whether it is for your shop, brand or personal portfolio, send me a message and tell me your idea.</p>
+    <a class="btn wa" href="https://wa.me/8801410499543?text=Hello%20Sayem%2C%20I%20need%20a%20website." target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>What I Do</h2>
+  <div class="tags">
+    <span>Video Shooting</span><span>Video Editing</span><span>Storytelling</span><span>Content Creation</span><span>Brand Building</span>
+  </div>
+</section>
+
+<section id="hobbies">
+  <h2>Hobbies &amp; Interests</h2>
+  <div class="grid">
+    <div class="card"><h3>Traveling &amp; Exploring</h3><p>Visiting new places, exploring nature, road trips, and experiencing different cultures.</p></div>
+    <div class="card"><h3>Video Games</h3><p>Immersive open-world adventures, action, RPGs, and competitive gaming.</p></div>
+    <div class="card"><h3>Anime &amp; Manga</h3><p>Watching favorite anime series, reading manga, and following captivating storylines.</p></div>
+    <div class="card"><h3>Movies &amp; Cinema</h3><p>Watching films across various genres, cinematic storytelling, and movie marathons.</p></div>
+    <div class="card"><h3>Video Making</h3><p>Shooting videos, editing, storytelling, and creating engaging visual content.</p></div>
+  </div>
+</section>
+
+<section id="js">
+  <h2>JavaScript শিখুন</h2>
+  <div class="grid">
+    <div class="card"><h3>১. script.js জোড়া লাগানো</h3><p>&lt;/body&gt; এর ঠিক আগে লিখুন:</p><code>&lt;script src="script.js"&gt;&lt;/script&gt;</code></div>
+    <div class="card"><h3>২. console.log</h3><p>Browser এর Console এ লেখা দেখায়।</p><code>console.log("Hello");</code></div>
+    <div class="card"><h3>৩. ফাংশন</h3><p>কাজের একটা প্যাকেট, যতবার ইচ্ছা চালানো যায়।</p><code>function hello() { console.log("Hi"); }</code></div>
+    <div class="card"><h3>৪. id আর বাটন</h3><p>id দিয়ে বাটনটাকে চেনা যায়।</p><code>&lt;button id="btn"&gt;Click&lt;/button&gt;</code></div>
+    <div class="card"><h3>৫. getElementById ও onclick</h3><p>ক্লিক করলে ফাংশন চলে।</p><code>document.getElementById("btn").onclick = hello;</code></div>
+  </div>
+  <div class="cta">
+    <h3>ফলাফল: কাউন্টার</h3>
+    <div class="count" id="demoCount">0</div>
+    <button class="btn fill" id="demoAdd" type="button">+1 যোগ করুন</button>
+    <button class="btn" id="demoReset" type="button">Reset</button>
+  </div>
+</section>
+
+<section id="feedback">
+  <h2>Like &amp; Comment</h2>
+  <div class="count" id="count">0</div>
+  <p>people liked this website</p>
+  <button class="like" id="like" type="button">♡ Like</button>
+  <div class="box">
+    <input id="name" maxlength="40" placeholder="Your name">
+    <textarea id="text" maxlength="500" rows="3" placeholder="Write a comment"></textarea>
+    <button class="btn post" id="post" type="button">Post comment</button>
+    <p id="msg" role="status"></p>
+    <div id="list"></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <h2>Let’s Connect</h2>
+  <p>For websites, collaborations or just to say hello.</p>
+  <a class="btn fill" href="https://wa.me/8801410499543?text=Hello%20Sayem%2C%20I%20need%20a%20website." target="_blank" rel="noopener">WhatsApp: 01410-499543</a>
+  <div class="social">
+    <a href="https://www.facebook.com/Sayem.th" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.instagram.com/sayem_th/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.youtube.com/@sayem_the" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.tiktok.com/@sayem.th" target="_blank" rel="noopener">TikTok</a>
+  </div>
+  <small>© 2026 Sayem Haque. All rights reserved.</small>
+  <button class="admin" id="admin" type="button">Admin login</button>
+</footer>
+
+<a class="float" href="https://wa.me/8801410499543?text=Hello%20Sayem%2C%20I%20need%20a%20website." target="_blank" rel="noopener">WhatsApp</a>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ===== ১. Firebase থেকে পাওয়া তথ্য এখানে বসান =====
+const firebaseConfig = {
+  apiKey: "PASTE_HERE",
+  authDomain: "PASTE_HERE",
+  projectId: "PASTE_HERE",
+  appId: "PASTE_HERE"
+};
+// যে Gmail দিয়ে আপনি অ্যাডমিন হবেন
+const ADMIN_EMAIL = "yourname@gmail.com";
+
+const $ = id => document.getElementById(id);
+const online = firebaseConfig.apiKey !== "PASTE_HERE" && typeof firebase !== "undefined";
+let db, isAdmin = false, shown = 0, comments = [];
+
+// ব্রাউজারে ছোট তথ্য রাখা
+function load(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch (e) { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+}
+
+// ===== বাংলাদেশের লাইভ ঘড়ি =====
+function tick() {
+  $("clock").textContent = "Bangladesh time: " +
+    new Date().toLocaleTimeString("en-US", { timeZone: "Asia/Dhaka" });
+}
+tick();
+setInterval(tick, 1000);
+
+// ===== ক্লিক করলে পুরো সাইটের রঙ বদলাবে =====
+function setTheme(dark) {
+  document.body.classList.toggle("dark", dark);
+  $("theme").textContent = dark ? "Light mode" : "Dark mode";
+  save("dark", dark);
+}
+setTheme(load("dark", false));
+$("theme").onclick = () => setTheme(!document.body.classList.contains("dark"));
+
+// ===== লাইক কাউন্টার (গেমের মতো সংখ্যা ওঠে) =====
+function showCount(target) {
+  const start = shown, begin = performance.now();
+  shown = target;
+  function step(now) {
+    const p = Math.min(Math.max((now - begin) / 800, 0), 1);
+    $("count").textContent = Math.round(start + (target - start) * p);
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function markLiked() {
+  $("like").classList.add("done");
+  $("like").textContent = "♥ Liked";
+}
+
+$("like").onclick = async () => {
+  if (load("liked", false)) return;
+  $("like").disabled = true;
+  try {
+    if (online) {
+      await db.doc("stats/site").set(
+        { likes: firebase.firestore.FieldValue.increment(1) }, { merge: true });
+    } else {
+      showCount(1);
+    }
+    save("liked", true);
+    markLiked();
+  } catch (e) {
+    $("msg").textContent = "Like failed. Please try again.";
+  }
+  $("like").disabled = false;
+};
+
+// ===== কমেন্ট =====
+function render() {
+  $("list").replaceChildren(...comments.map(c => {
+    const div = document.createElement("div");
+    div.className = "comment";
+    const name = document.createElement("b");
+    name.textContent = c.name;
+    const text = document.createElement("p");
+    text.textContent = c.text;
+    div.append(name, text);
+    if (isAdmin) {
+      const del = document.createElement("button");
+      del.textContent = "Delete";
+      del.onclick = () => {
+        if (del.textContent === "Delete") { del.textContent = "Click again to delete"; return; }
+        db.collection("comments").doc(c.id).delete();
+      };
+      div.append(del);
+    }
+    return div;
+  }));
+}
+
+$("post").onclick = async () => {
+  const name = $("name").value.trim(), text = $("text").value.trim();
+  if (!name || !text) { $("msg").textContent = "Please write your name and comment."; return; }
+  $("post").disabled = true;
+  try {
+    if (online) {
+      await db.collection("comments").add(
+        { name, text, time: firebase.firestore.FieldValue.serverTimestamp() });
+    } else {
+      comments.unshift({ name, text });
+      save("comments", comments);
+      render();
+    }
+    $("text").value = "";
+    $("msg").textContent = "Thank you for your comment!";
+  } catch (e) {
+    $("msg").textContent = "Could not post. Please try again.";
+  }
+  $("post").disabled = false;
+};
+
+// ===== চালু করা =====
+if (load("liked", false)) markLiked();
+
+if (online) {
+  firebase.initializeApp(firebaseConfig);
+  db = firebase.firestore();
+  const auth = firebase.auth();
+
+  db.doc("stats/site").onSnapshot(d => showCount(d.data()?.likes || 0));
+  db.collection("comments").orderBy("time", "desc").limit(100).onSnapshot(snap => {
+    comments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    render();
+  });
+
+  auth.onAuthStateChanged(user => {
+    isAdmin = !!user && user.email === ADMIN_EMAIL;
+    $("admin").textContent = user ? "Log out" : "Admin login";
+    render();
+  });
+  $("admin").onclick = () => auth.currentUser
+    ? auth.signOut()
+    : auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
+        .catch(() => { $("msg").textContent = "Login failed."; });
+} else {
+  comments = load("comments", []);
+  render();
+  showCount(load("liked", false) ? 1 : 0);
+  $("msg").textContent = "Demo mode: likes and comments are saved only on this device.";
+  $("admin").hidden = true;
+}
+
+// ===== JavaScript লেসনের কাউন্টার =====
+let demo = 0;
+function showDemo() {
+  $("demoCount").textContent = demo;
+  console.log("Counter:", demo);
+}
+$("demoAdd").onclick = () => { demo++; showDemo(); };
+$("demoReset").onclick = () => { demo = 0; showDemo(); };
+</script>
+</body>
+</html>
